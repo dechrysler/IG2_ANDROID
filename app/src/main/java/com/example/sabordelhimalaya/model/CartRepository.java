@@ -80,13 +80,20 @@ public final class CartRepository {
         if (existing != null) {
             existing.cantidad += cantidad;
         } else {
-            items.add(new CartItem("PRODUCTO", plato.getId(), plato.getNombre(),
-                    plato.getPrecio(), cantidad, List.of(), plato.getImagenUrl()));
+            CartItem item = new CartItem("PRODUCTO", plato.getId(), plato.getNombre(),
+                    plato.getPrecio(), cantidad, List.of(), plato.getImagenUrl());
+            item.alergenos = new ArrayList<>(plato.getAlergenos());
+            items.add(item);
         }
         save();
     }
 
     public void addMenu(Menu menu, SeleccionMenu seleccion, int cantidad) {
+        addMenu(menu, seleccion, cantidad, null);
+    }
+
+    public void addMenu(Menu menu, SeleccionMenu seleccion, int cantidad,
+                        List<String> alergenos) {
         if (seleccion == null || !seleccion.estaCompleta()) {
             return;
         }
@@ -97,6 +104,7 @@ public final class CartRepository {
             CartItem item = new CartItem("MENU", menu.getId(), menu.getNombre(),
                     menu.getPrecio(), cantidad, nombresSeleccion(seleccion), null);
             item.aplicarSeleccion(seleccion);
+            item.alergenos = alergenos == null ? null : new ArrayList<>(alergenos);
             items.add(item);
         }
         save();
@@ -248,6 +256,8 @@ public final class CartRepository {
         public int cantidad;
         public List<String> componentes;
         public String imagenUrl;
+        /** Alérgenos de la línea (HU20); null si no se conocen, vacía si no tiene. */
+        public List<String> alergenos;
 
         public String entranteId;
         public String entranteNombre;

@@ -6,6 +6,12 @@
 
     <string name="action_login">Iniciar sesión</string>
     <string name="action_register">Registrarse</string>
+    <string name="action_guest_carta">Ver la carta sin iniciar sesión</string>
+    <string name="welcome_eyebrow">Cocina nepalesa · A domicilio</string>
+    <string name="welcome_title">Sabor del\nHimalaya</string>
+    <string name="welcome_subtitle">Platos tradicionales preparados al momento y llevados a tu puerta.</string>
+    <string name="welcome_actions_title">Tu comida favorita, a un toque</string>
+    <string name="welcome_actions_subtitle">Pide en minutos y sigue tu pedido en tiempo real.</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_retry">Reintentar</string>
     <string name="action_add">Añadir</string>
@@ -40,13 +46,14 @@
     <string name="activation_description">Hemos enviado a tu correo un código para activar tu cuenta.</string>
     <string name="activation_email_label">Correo de la cuenta</string>
     <string name="activation_code_label">Código de activación</string>
-    <string name="activation_code_hint">Introduce el código de 6 dígitos</string>
+    <string name="activation_code_hint">Introduce el código de 4 dígitos</string>
     <string name="activation_send">Activar cuenta</string>
     <string name="activation_not_received">¿No lo has recibido?</string>
     <string name="activation_resend"><u>Reenviar código</u></string>
     <string name="activation_sending">Activando…</string>
     <string name="activation_resending">Reenviando…</string>
-    <string name="activation_code_invalid">Introduce el código de 6 dígitos.</string>
+    <string name="activation_resend_countdown">Reenviar en %1$d:%2$02d</string>
+    <string name="activation_code_invalid">Introduce el código de 4 dígitos.</string>
     <string name="activation_dev_hint">Modo desarrollo: el código aparece en los logs del backend, en Backend-Restaurant-IS2/tmp/codigo-activacion-tmp.txt o en Mailpit (http://10.0.2.2:8025 en el emulador o la IP del PC en el móvil).</string>
     <string name="activation_email_missing">No se ha indicado el correo. Vuelve a registrarte.</string>
 
@@ -182,4 +189,14 @@
     <string name="basket_menu_selection">Entrante: %1$s\nPrincipal: %2$s\nPostre: %3$s\nBebida: %4$s</string>
     <string name="basket_menu_selection_legacy">Hay un menú antiguo sin opciones. Elimínalo de la cesta y vuelve a añadirlo.</string>
     <string name="detail_menu_selection">Entrante: %1$s\nPrincipal: %2$s\nPostre: %3$s\nBebida: %4$s</string>
+    <string name="allergens_title">Alérgenos</string>
+    <string name="allergens_none">Sin alérgenos declarados</string>
+    <string name="allergens_line">Alérgenos: %1$s</string>
+    <string name="allergen_filter_button">Filtrar alérgenos</string>
+    <string name="allergen_filter_active">Sin: %1$s</string>
+    <string name="allergen_filter_title">Alérgenos a evitar</string>
+    <string name="allergen_filter_apply">Aplicar</string>
+    <string name="allergen_filter_clear">Quitar filtro</string>
+    <string name="allergen_filter_empty">No hay platos sin los alérgenos seleccionados</string>
+    <string name="guest_login_required">Inicia sesión para hacer pedidos.</string>
 </resources>

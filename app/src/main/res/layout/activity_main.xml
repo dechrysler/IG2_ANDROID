@@ -34,7 +34,7 @@
             <TextView
                 style="@style/EyebrowLabel"
                 android:layout_marginTop="26dp"
-                android:text="Cocina nepalesa · A domicilio"
+                android:text="@string/welcome_eyebrow"
                 android:textColor="@color/accent_soft" />
 
             <TextView
@@ -45,7 +45,7 @@
                 android:fontFamily="serif"
                 android:includeFontPadding="false"
                 android:lineSpacingExtra="2dp"
-                android:text="Sabor del\nHimalaya"
+                android:text="@string/welcome_title"
                 android:textColor="#FFF7ED"
                 android:textSize="46sp"
                 android:textStyle="bold" />
@@ -55,7 +55,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
                 android:layout_marginEnd="24dp"
-                android:text="Platos tradicionales preparados al momento y llevados a tu puerta."
+                android:text="@string/welcome_subtitle"
                 android:textColor="#D9C7B7"
                 android:textSize="16sp"
                 android:lineSpacingExtra="3dp" />
@@ -75,7 +75,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="serif"
-                android:text="Tu comida favorita, a un toque"
+                android:text="@string/welcome_actions_title"
                 android:textColor="@color/welcome_title"
                 android:textSize="24sp"
                 android:textStyle="bold" />
@@ -84,7 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Pide en minutos y sigue tu pedido en tiempo real."
+                android:text="@string/welcome_actions_subtitle"
                 android:textColor="@color/registration_text"
                 android:textSize="14sp" />
 
@@ -117,6 +117,18 @@
                 android:textColor="@color/welcome_button"
                 android:textSize="15sp"
                 android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_guest_carta"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:minHeight="44dp"
+                android:text="@string/action_guest_carta"
+                android:textAllCaps="false"
+                android:textColor="@color/registration_text"
+                android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

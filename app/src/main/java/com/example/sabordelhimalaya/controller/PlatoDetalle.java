@@ -12,10 +12,12 @@ import com.bumptech.glide.Glide;
 import com.example.sabordelhimalaya.R;
 import com.example.sabordelhimalaya.model.CartRepository;
 import com.example.sabordelhimalaya.model.Plato;
+import com.example.sabordelhimalaya.util.Alergenos;
 import com.example.sabordelhimalaya.util.Formatters;
 import com.example.sabordelhimalaya.util.ImageUrls;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class PlatoDetalle extends BaseActivity {
     public static final String EXTRA_ID = "extra_plato_id";
@@ -24,6 +26,7 @@ public class PlatoDetalle extends BaseActivity {
     public static final String EXTRA_IMAGEN = "extra_plato_imagen";
     public static final String EXTRA_PRECIO = "extra_plato_precio";
     public static final String EXTRA_CATEGORIA = "extra_plato_categoria";
+    public static final String EXTRA_ALERGENOS = "extra_plato_alergenos";
 
     private Plato plato;
     private int cantidad = 1;
@@ -37,7 +40,7 @@ public class PlatoDetalle extends BaseActivity {
                 SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
                 SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT));
         setContentView(R.layout.activity_plato_detalle);
-        if (!ensureCliente()) {
+        if (!ensureClienteOInvitado()) {
             return;
         }
 
@@ -47,6 +50,7 @@ public class PlatoDetalle extends BaseActivity {
         String imagen = getIntent().getStringExtra(EXTRA_IMAGEN);
         String precioTexto = getIntent().getStringExtra(EXTRA_PRECIO);
         String categoria = getIntent().getStringExtra(EXTRA_CATEGORIA);
+        List<String> alergenos = getIntent().getStringArrayListExtra(EXTRA_ALERGENOS);
         if (id == null || id.isEmpty()) {
             finish();
             return;
@@ -59,13 +63,16 @@ public class PlatoDetalle extends BaseActivity {
             }
         } catch (NumberFormatException ignored) {
         }
-        plato = new Plato(id, nombre, descripcion, imagen, 0, categoria, precio, true);
+        plato = new Plato(id, nombre, descripcion, imagen, 0, categoria, precio,
+                true, true, alergenos);
 
         findViewById(R.id.button_plato_back).setOnClickListener(view -> finish());
         ((TextView) findViewById(R.id.plato_detail_name)).setText(valor(nombre));
         ((TextView) findViewById(R.id.plato_detail_description)).setText(valor(descripcion));
         ((TextView) findViewById(R.id.plato_detail_category)).setText(valor(categoria));
         ((TextView) findViewById(R.id.plato_detail_price)).setText(Formatters.money(precio));
+        ((TextView) findViewById(R.id.plato_detail_allergens)).setText(Alergenos.texto(
+                plato.getAlergenos(), getString(R.string.allergens_none)));
         cantidadView = findViewById(R.id.plato_detail_quantity);
         addButton = findViewById(R.id.button_plato_add);
 
@@ -106,6 +113,9 @@ public class PlatoDetalle extends BaseActivity {
     }
 
     private void anadir() {
+        if (pedirSesionSiInvitado()) {
+            return;
+        }
         CartRepository.get(this).addPlato(plato, cantidad);
         Toast.makeText(this, R.string.plato_added, Toast.LENGTH_SHORT).show();
         finish();

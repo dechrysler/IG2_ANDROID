@@ -79,6 +79,42 @@
         </LinearLayout>
     </HorizontalScrollView>
 
+    <LinearLayout
+        android:id="@+id/allergen_filter_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="6dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_allergen_filter"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:minHeight="44dp"
+            android:text="@string/allergen_filter_button"
+            android:textAllCaps="false"
+            android:textColor="@color/welcome_button"
+            app:strokeColor="@color/welcome_button" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_allergen_clear"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:minHeight="44dp"
+            android:text="@string/allergen_filter_clear"
+            android:textAllCaps="false"
+            android:textColor="@color/welcome_button"
+            android:visibility="gone" />
+    </LinearLayout>
+
     <androidx.core.widget.NestedScrollView
         android:id="@+id/carta_scroll"
         android:layout_width="match_parent"

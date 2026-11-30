@@ -13,10 +13,12 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.bumptech.glide.Glide;
 import com.example.sabordelhimalaya.R;
+import com.example.sabordelhimalaya.model.FiltroAlergenos;
 import com.example.sabordelhimalaya.model.Menu;
 import com.example.sabordelhimalaya.model.OpcionSeleccionada;
 import com.example.sabordelhimalaya.model.Plato;
 import com.example.sabordelhimalaya.model.SeleccionMenu;
+import com.example.sabordelhimalaya.util.Alergenos;
 import com.example.sabordelhimalaya.util.Formatters;
 import com.example.sabordelhimalaya.util.ImageUrls;
 import com.google.android.material.button.MaterialButton;
@@ -180,6 +182,19 @@ public final class MenuDetalleView {
         );
     }
 
+    /** Alérgenos de los cuatro platos elegidos, sin repetir (resumen del pedido, HU20). */
+    public List<String> getAlergenosSeleccion() {
+        return Alergenos.unir(
+                alergenosDe(entranteSeleccionado),
+                alergenosDe(principalSeleccionado),
+                alergenosDe(postreSeleccionado),
+                alergenosDe(bebidaSeleccionada));
+    }
+
+    private static List<String> alergenosDe(Plato plato) {
+        return plato == null ? null : plato.getAlergenos();
+    }
+
     public boolean seleccionCompleta() {
         return entranteSeleccionado != null
                 && principalSeleccionado != null
@@ -199,13 +214,16 @@ public final class MenuDetalleView {
         actualizarEstadoSeleccion();
     }
 
-    private void agregarSeccion(int titulo, List<Plato> opciones, int tipo) {
+    private void agregarSeccion(int titulo, List<Plato> todas, int tipo) {
         View section = inflater.inflate(R.layout.item_menu_seccion, sections, false);
         ((TextView) section.findViewById(R.id.menu_section_title)).setText(titulo);
         LinearLayout contenedor = section.findViewById(R.id.menu_section_options);
+        List<Plato> opciones = FiltroAlergenos.get().filtrar(todas);
         if (opciones.isEmpty()) {
             TextView vacio = new TextView(content.getContext());
-            vacio.setText(R.string.menu_detail_unavailable);
+            vacio.setText(todas.isEmpty()
+                    ? R.string.menu_detail_unavailable
+                    : R.string.allergen_filter_empty);
             vacio.setTextColor(content.getResources().getColor(R.color.registration_text, null));
             vacio.setPadding(0, 8, 0, 8);
             contenedor.addView(vacio);
@@ -220,6 +238,10 @@ public final class MenuDetalleView {
             } else {
                 detalle.setText(plato.getDescripcion());
             }
+            ((TextView) row.findViewById(R.id.menu_option_allergens)).setText(Alergenos.linea(
+                    plato.getAlergenos(),
+                    content.getContext().getString(R.string.allergens_line),
+                    content.getContext().getString(R.string.allergens_none)));
             boolean selected = esSeleccionado(tipo, plato);
             radio.setChecked(selected);
             row.setBackgroundResource(selected

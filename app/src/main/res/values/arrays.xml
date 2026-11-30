@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CA20.5: los 14 alérgenos del Reglamento (UE) 1169/2011, en el orden del enum Alergeno -->
+    <string-array name="allergen_codes" translatable="false">
+        <item>GLUTEN</item>
+        <item>CRUSTACEOS</item>
+        <item>HUEVOS</item>
+        <item>PESCADO</item>
+        <item>CACAHUETES</item>
+        <item>SOJA</item>
+        <item>LECHE</item>
+        <item>FRUTOS_CASCARA</item>
+        <item>APIO</item>
+        <item>MOSTAZA</item>
+        <item>SESAMO</item>
+        <item>SULFITOS</item>
+        <item>ALTRAMUCES</item>
+        <item>MOLUSCOS</item>
+    </string-array>
+    <string-array name="allergen_names">
+        <item>Gluten</item>
+        <item>Crustáceos</item>
+        <item>Huevos</item>
+        <item>Pescado</item>
+        <item>Cacahuetes</item>
+        <item>Soja</item>
+        <item>Leche</item>
+        <item>Frutos de cáscara</item>
+        <item>Apio</item>
+        <item>Mostaza</item>
+        <item>Sésamo</item>
+        <item>Sulfitos</item>
+        <item>Altramuces</item>
+        <item>Moluscos</item>
+    </string-array>
+</resources>

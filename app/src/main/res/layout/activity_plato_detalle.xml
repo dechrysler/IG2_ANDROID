@@ -87,6 +87,21 @@
                 android:lineSpacingExtra="3dp" />
 
             <TextView
+                style="@style/EyebrowLabel"
+                android:layout_marginTop="16dp"
+                android:labelFor="@+id/plato_detail_allergens"
+                android:text="@string/allergens_title" />
+
+            <TextView
+                android:id="@id/plato_detail_allergens"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/welcome_title"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:id="@+id/plato_detail_price"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

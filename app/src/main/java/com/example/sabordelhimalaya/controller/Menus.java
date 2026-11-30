@@ -30,7 +30,7 @@ public class Menus extends BaseActivity implements MenusView.Listener {
                 SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
                 SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT));
         setContentView(R.layout.activity_menus);
-        if (!ensureCliente()) {
+        if (!ensureClienteOInvitado()) {
             return;
         }
         view = new MenusView(findViewById(R.id.menus_content), this);
@@ -40,7 +40,7 @@ public class Menus extends BaseActivity implements MenusView.Listener {
     @Override
     protected void onResume() {
         super.onResume();
-        if (!ensureCliente() || view == null) {
+        if (!ensureClienteOInvitado() || view == null) {
             return;
         }
         cargar();

@@ -1,6 +1,5 @@
 package com.example.sabordelhimalaya.controller;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -57,8 +56,8 @@ public class ActivacionCuenta extends BaseActivity {
             reenviar.setEnabled(false);
             reenviar.setAlpha(0.6f);
             ((com.google.android.material.button.MaterialButton) reenviar).setText(
-                    String.format(java.util.Locale.getDefault(),
-                            "Reenviar en %d:%02d", segundos / 60, segundos % 60));
+                    getString(R.string.activation_resend_countdown,
+                            segundos / 60, segundos % 60));
             handler.postDelayed(this, 1000);
         }
     };
@@ -104,7 +103,7 @@ public class ActivacionCuenta extends BaseActivity {
         }
         String valor = codigo.getText() == null ? "" : codigo.getText().toString().trim();
         codigoContainer.setError(null);
-        if (!valor.matches("\\d{6}")) {
+        if (!valor.matches("\\d{4}")) {
             codigoContainer.setError(getString(R.string.activation_code_invalid));
             return;
         }

@@ -9,6 +9,7 @@ import androidx.activity.SystemBarStyle;
 import com.example.sabordelhimalaya.R;
 import com.example.sabordelhimalaya.model.CartRepository;
 import com.example.sabordelhimalaya.model.Categoria;
+import com.example.sabordelhimalaya.model.FiltroAlergenos;
 import com.example.sabordelhimalaya.model.Menu;
 import com.example.sabordelhimalaya.model.Plato;
 import com.example.sabordelhimalaya.model.dto.CategoryResponse;
@@ -16,9 +17,11 @@ import com.example.sabordelhimalaya.model.dto.DishResponse;
 import com.example.sabordelhimalaya.model.dto.TodayMenuResponse;
 import com.example.sabordelhimalaya.util.ApiErrors;
 import com.example.sabordelhimalaya.view.Principal2View;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -39,19 +42,77 @@ public class Principal2 extends BaseActivity implements Principal2View.Listener 
         cart = CartRepository.get(this);
         view = new Principal2View(findViewById(R.id.principal_content), this);
         view.initialize(
-                () -> startActivity(new Intent(this, Cesta.class)),
-                () -> startActivity(new Intent(this, Pedidos.class)),
-                () -> startActivity(new Intent(this, Perfil.class)),
+                () -> abrirConSesion(Cesta.class),
+                () -> abrirConSesion(Pedidos.class),
+                () -> abrirConSesion(Perfil.class),
                 () -> startActivity(new Intent(this, Menus.class)));
+        view.setFiltroListeners(this::mostrarFiltroAlergenos, this::quitarFiltroAlergenos);
+        view.aplicarFiltro(resumenFiltro());
+    }
+
+    /** CA20.5: el cliente marca los alérgenos que quiere evitar. */
+    private void mostrarFiltroAlergenos() {
+        String[] codigos = getResources().getStringArray(R.array.allergen_codes);
+        String[] nombres = getResources().getStringArray(R.array.allergen_names);
+        Set<String> actuales = FiltroAlergenos.get().getExcluidos();
+        boolean[] marcados = new boolean[codigos.length];
+        for (int i = 0; i < codigos.length; i++) {
+            marcados[i] = actuales.contains(codigos[i]);
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.allergen_filter_title)
+                .setMultiChoiceItems(nombres, marcados,
+                        (dialog, which, isChecked) -> marcados[which] = isChecked)
+                .setPositiveButton(R.string.allergen_filter_apply, (dialog, which) -> {
+                    List<String> seleccion = new ArrayList<>();
+                    for (int i = 0; i < codigos.length; i++) {
+                        if (marcados[i]) {
+                            seleccion.add(codigos[i]);
+                        }
+                    }
+                    FiltroAlergenos.get().setExcluidos(seleccion);
+                    view.aplicarFiltro(resumenFiltro());
+                })
+                .setNeutralButton(R.string.allergen_filter_clear,
+                        (dialog, which) -> quitarFiltroAlergenos())
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void quitarFiltroAlergenos() {
+        FiltroAlergenos.get().limpiar();
+        view.aplicarFiltro(null);
+    }
+
+    private String resumenFiltro() {
+        Set<String> excluidos = FiltroAlergenos.get().getExcluidos();
+        if (excluidos.isEmpty()) {
+            return null;
+        }
+        String[] codigos = getResources().getStringArray(R.array.allergen_codes);
+        String[] nombres = getResources().getStringArray(R.array.allergen_names);
+        List<String> seleccion = new ArrayList<>();
+        for (int i = 0; i < codigos.length; i++) {
+            if (excluidos.contains(codigos[i])) {
+                seleccion.add(nombres[i]);
+            }
+        }
+        return String.join(", ", seleccion);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (!ensureCliente()) {
+        if (!ensureClienteOInvitado()) {
             return;
         }
         cargarCarta();
+    }
+
+    private void abrirConSesion(Class<?> destino) {
+        if (!pedirSesionSiInvitado()) {
+            startActivity(new Intent(this, destino));
+        }
     }
 
     private void cargarCarta() {
@@ -176,6 +237,9 @@ public class Principal2 extends BaseActivity implements Principal2View.Listener 
 
     @Override
     public void onAddPlato(Plato plato) {
+        if (pedirSesionSiInvitado()) {
+            return;
+        }
         cart.addPlato(plato);
         showMessage(getString(R.string.carta_added, plato.getNombre()));
     }
@@ -190,6 +254,8 @@ public class Principal2 extends BaseActivity implements Principal2View.Listener 
         intent.putExtra(PlatoDetalle.EXTRA_PRECIO,
                 plato.getPrecio() == null ? null : plato.getPrecio().toPlainString());
         intent.putExtra(PlatoDetalle.EXTRA_CATEGORIA, plato.getCategoriaNombre());
+        intent.putStringArrayListExtra(PlatoDetalle.EXTRA_ALERGENOS,
+                new ArrayList<>(plato.getAlergenos()));
         startActivity(intent);
     }
 

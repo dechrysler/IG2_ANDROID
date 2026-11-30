@@ -1,6 +1,7 @@
 package com.example.sabordelhimalaya.controller;
 
 import android.content.Intent;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -50,6 +51,25 @@ public abstract class BaseActivity extends AppCompatActivity {
             goToLogin();
             return false;
         }
+        return true;
+    }
+
+    protected boolean esInvitado() {
+        return !session().isLoggedIn();
+    }
+
+    /** HU20: la carta, el menú y la descripción del plato se consultan sin sesión. */
+    protected boolean ensureClienteOInvitado() {
+        return esInvitado() || ensureCliente();
+    }
+
+    /** Si no hay sesión, pide iniciarla (sin cerrar la pantalla actual) y devuelve true. */
+    protected boolean pedirSesionSiInvitado() {
+        if (!esInvitado()) {
+            return false;
+        }
+        Toast.makeText(this, R.string.guest_login_required, Toast.LENGTH_SHORT).show();
+        startActivity(new Intent(this, InicioSesion.class));
         return true;
     }
 

@@ -1,6 +1,7 @@
 package com.example.sabordelhimalaya.model.dto;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 public class DishResponse {
     public String id;
@@ -12,4 +13,5 @@ public class DishResponse {
     public BigDecimal precio;
     public boolean disponible;
     public Boolean enCarta;
+    public List<AllergenResponse> alergenos;
 }

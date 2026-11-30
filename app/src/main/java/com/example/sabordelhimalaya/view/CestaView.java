@@ -15,6 +15,7 @@ import com.example.sabordelhimalaya.R;
 import com.example.sabordelhimalaya.model.CartRepository;
 import com.example.sabordelhimalaya.model.dto.OrderItemResponse;
 import com.example.sabordelhimalaya.model.dto.OrderPreviewResponse;
+import com.example.sabordelhimalaya.util.Alergenos;
 import com.example.sabordelhimalaya.util.Formatters;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
@@ -188,6 +189,15 @@ public final class CestaView {
             } else {
                 componentes.setVisibility(View.VISIBLE);
                 componentes.setText(String.join(" · ", item.componentes));
+            }
+            TextView alergenos = row.findViewById(R.id.cart_item_allergens);
+            if (item.alergenos == null) {
+                alergenos.setVisibility(View.GONE);
+            } else {
+                alergenos.setVisibility(View.VISIBLE);
+                alergenos.setText(Alergenos.linea(item.alergenos,
+                        content.getContext().getString(R.string.allergens_line),
+                        content.getContext().getString(R.string.allergens_none)));
             }
             ((TextView) row.findViewById(R.id.cart_item_unit_price)).setText(
                     content.getContext().getString(R.string.basket_unit_price,

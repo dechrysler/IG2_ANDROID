@@ -34,7 +34,7 @@ public class MenuDetalle extends BaseActivity {
                 SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
                 SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT));
         setContentView(R.layout.activity_menu_detalle);
-        if (!ensureCliente()) {
+        if (!ensureClienteOInvitado()) {
             return;
         }
         menuId = getIntent().getStringExtra(EXTRA_MENU_ID);
@@ -86,7 +86,7 @@ public class MenuDetalle extends BaseActivity {
     }
 
     private void anadir() {
-        if (menu == null) {
+        if (menu == null || pedirSesionSiInvitado()) {
             return;
         }
         SeleccionMenu seleccion = view.getSeleccion();
@@ -94,7 +94,8 @@ public class MenuDetalle extends BaseActivity {
             showMessage(getString(R.string.menu_selection_incomplete));
             return;
         }
-        CartRepository.get(this).addMenu(menu, seleccion, view.getCantidad());
+        CartRepository.get(this).addMenu(menu, seleccion, view.getCantidad(),
+                view.getAlergenosSeleccion());
         Toast.makeText(this, R.string.menu_detail_added, Toast.LENGTH_SHORT).show();
         finish();
     }

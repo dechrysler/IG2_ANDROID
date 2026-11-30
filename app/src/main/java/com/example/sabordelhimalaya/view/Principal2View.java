@@ -17,14 +17,17 @@ import androidx.core.widget.NestedScrollView;
 import com.bumptech.glide.Glide;
 import com.example.sabordelhimalaya.R;
 import com.example.sabordelhimalaya.model.Categoria;
+import com.example.sabordelhimalaya.model.FiltroAlergenos;
 import com.example.sabordelhimalaya.model.Menu;
 import com.example.sabordelhimalaya.model.Plato;
+import com.example.sabordelhimalaya.util.Alergenos;
 import com.example.sabordelhimalaya.util.Formatters;
 import com.example.sabordelhimalaya.util.ImageUrls;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -43,6 +46,10 @@ public final class Principal2View {
     private final Listener listener;
     private final Map<Integer, LinearLayout> categoryContainers = new HashMap<>();
     private final Map<Integer, TextView> categoryTitles = new HashMap<>();
+    private final Map<Integer, List<Plato>> platosPorCategoria = new LinkedHashMap<>();
+    private Menu menuDelDia;
+    private MaterialButton filterButton;
+    private View clearFilterButton;
 
     private LinearLayout categoryButtons;
     private LinearLayout categorySections;
@@ -89,6 +96,8 @@ public final class Principal2View {
         });
         content.findViewById(R.id.button_profile).setOnClickListener(view -> onProfileClick.run());
         content.findViewById(R.id.button_all_menus).setOnClickListener(view -> onAllMenusClick.run());
+        filterButton = content.findViewById(R.id.button_allergen_filter);
+        clearFilterButton = content.findViewById(R.id.button_allergen_clear);
 
         BottomNavigationView navigation = content.findViewById(R.id.principal_navigation);
         navigation.setItemActiveIndicatorEnabled(false);
@@ -103,6 +112,32 @@ public final class Principal2View {
         });
         selectCategory(dailyButton);
         ViewCompat.requestApplyInsets(content);
+    }
+
+    /** CA20.5: botones del filtro de alérgenos (abrir el diálogo y quitar el filtro). */
+    public void setFiltroListeners(Runnable onFiltrar, Runnable onQuitarFiltro) {
+        filterButton.setOnClickListener(view -> onFiltrar.run());
+        clearFilterButton.setOnClickListener(view -> onQuitarFiltro.run());
+        actualizarBotonFiltro(null);
+    }
+
+    /** Vuelve a pintar la carta y el menú del día con el filtro actual. */
+    public void aplicarFiltro(String resumenFiltro) {
+        actualizarBotonFiltro(resumenFiltro);
+        for (Map.Entry<Integer, List<Plato>> entry : platosPorCategoria.entrySet()) {
+            renderPlatos(entry.getKey(), entry.getValue());
+        }
+        if (menuDelDia != null) {
+            showMenu(menuDelDia);
+        }
+    }
+
+    private void actualizarBotonFiltro(String resumenFiltro) {
+        boolean activo = FiltroAlergenos.get().activo() && resumenFiltro != null;
+        filterButton.setText(activo
+                ? content.getContext().getString(R.string.allergen_filter_active, resumenFiltro)
+                : content.getContext().getString(R.string.allergen_filter_button));
+        clearFilterButton.setVisibility(activo ? View.VISIBLE : View.GONE);
     }
 
     public void showLoading() {
@@ -137,6 +172,7 @@ public final class Principal2View {
         categorySections.removeAllViews();
         categoryContainers.clear();
         categoryTitles.clear();
+        platosPorCategoria.clear();
 
         for (int i = categoryButtons.getChildCount() - 1; i >= 0; i--) {
             View child = categoryButtons.getChildAt(i);
@@ -175,14 +211,22 @@ public final class Principal2View {
     }
 
     public void showPlatos(int numeroCategoria, List<Plato> platos) {
+        platosPorCategoria.put(numeroCategoria, platos);
+        renderPlatos(numeroCategoria, platos);
+    }
+
+    private void renderPlatos(int numeroCategoria, List<Plato> todos) {
         LinearLayout container = categoryContainers.get(numeroCategoria);
         if (container == null) {
             return;
         }
         container.removeAllViews();
+        List<Plato> platos = FiltroAlergenos.get().filtrar(todos);
         if (platos.isEmpty()) {
             TextView vacio = new TextView(content.getContext());
-            vacio.setText(R.string.carta_empty_category);
+            vacio.setText(todos.isEmpty()
+                    ? R.string.carta_empty_category
+                    : R.string.allergen_filter_empty);
             vacio.setPadding(dp(12), dp(16), dp(12), dp(16));
             vacio.setTextColor(content.getResources().getColor(R.color.registration_text, null));
             container.addView(vacio);
@@ -198,6 +242,10 @@ public final class Principal2View {
                 descripcion.setText(plato.getDescripcion());
             }
             ((TextView) item.findViewById(R.id.dish_price)).setText(Formatters.money(plato.getPrecio()));
+            ((TextView) item.findViewById(R.id.dish_allergens)).setText(Alergenos.linea(
+                    plato.getAlergenos(),
+                    content.getContext().getString(R.string.allergens_line),
+                    content.getContext().getString(R.string.allergens_none)));
             cargarImagen(item.findViewById(R.id.dish_image), plato.getImagenUrl());
             item.findViewById(R.id.button_add_dish)
                     .setOnClickListener(view -> listener.onAddPlato(plato));
@@ -220,6 +268,7 @@ public final class Principal2View {
     }
 
     public void showMenu(Menu menu) {
+        menuDelDia = menu;
         dailyContent.removeAllViews();
         if (menu == null) {
             showMenuMessage(content.getContext().getString(R.string.carta_no_menu));
@@ -235,9 +284,18 @@ public final class Principal2View {
         }
         TextView componentes = item.findViewById(R.id.menu_components);
         componentes.setVisibility(View.VISIBLE);
-        componentes.setText(content.getContext().getString(R.string.menu_sections_summary,
-                menu.getEntrantes().size(), menu.getPrincipales().size(),
-                menu.getPostres().size(), menu.getBebidas().size()));
+        FiltroAlergenos filtro = FiltroAlergenos.get();
+        int entrantes = filtro.filtrar(menu.getEntrantes()).size();
+        int principales = filtro.filtrar(menu.getPrincipales()).size();
+        int postres = filtro.filtrar(menu.getPostres()).size();
+        int bebidas = filtro.filtrar(menu.getBebidas()).size();
+        String resumen = content.getContext().getString(R.string.menu_sections_summary,
+                entrantes, principales, postres, bebidas);
+        if (filtro.activo() && (entrantes == 0 || principales == 0 || postres == 0 || bebidas == 0)) {
+            resumen = resumen + "\n"
+                    + content.getContext().getString(R.string.allergen_filter_empty);
+        }
+        componentes.setText(resumen);
         ((TextView) item.findViewById(R.id.menu_price)).setText(Formatters.money(menu.getPrecio()));
         List<Plato> todos = menu.getTodosLosPlatos();
         String imagen = todos.isEmpty() ? null : todos.get(0).getImagenUrl();
@@ -247,6 +305,7 @@ public final class Principal2View {
     }
 
     public void showMenuMessage(String mensaje) {
+        menuDelDia = null;
         dailyContent.removeAllViews();
         TextView texto = new TextView(content.getContext());
         texto.setText(mensaje);

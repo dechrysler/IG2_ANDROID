@@ -39,6 +39,16 @@
                 android:visibility="gone" />
 
             <TextView
+                android:id="@+id/cart_item_allergens"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/welcome_button"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
                 android:id="@+id/cart_item_unit_price"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

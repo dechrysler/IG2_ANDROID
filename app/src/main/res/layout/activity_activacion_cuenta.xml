@@ -90,7 +90,8 @@
                     android:id="@id/activation_code"
                     style="@style/RegistrationEditText"
                     android:hint="@string/activation_code_hint"
-                    android:inputType="textVisiblePassword"
+                    android:inputType="number"
+                    android:maxLength="4"
                     android:imeOptions="actionDone" />
             </com.google.android.material.textfield.TextInputLayout>
             <com.google.android.material.button.MaterialButton

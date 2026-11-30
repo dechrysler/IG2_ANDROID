@@ -39,6 +39,8 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, InicioSesion.class)));
         findViewById(R.id.button_register).setOnClickListener(view ->
                 startActivity(new Intent(this, RegistroUsuario.class)));
+        findViewById(R.id.button_guest_carta).setOnClickListener(view ->
+                startActivity(new Intent(this, Principal2.class)));
 
         if (!tienePermisoRedLocal()) {
             ActivityCompat.requestPermissions(this,
