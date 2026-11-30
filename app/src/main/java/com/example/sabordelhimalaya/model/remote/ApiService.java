@@ -51,9 +51,6 @@ public interface ApiService {
     @GET("menu/today")
     Call<TodayMenuResponse> todayMenu();
 
-    @GET("menu/available")
-    Call<List<MenuResponse>> availableMenus();
-
     @GET("menu/{id}")
     Call<MenuResponse> menu(@Path("id") String id);
 

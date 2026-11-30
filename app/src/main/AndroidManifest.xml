@@ -28,10 +28,6 @@
             android:theme="@style/Theme.SaborDelHimalaya.Carta"
             android:exported="false" />
         <activity
-            android:name=".controller.Menus"
-            android:theme="@style/Theme.SaborDelHimalaya.Carta"
-            android:exported="false" />
-        <activity
             android:name=".controller.Perfil"
             android:theme="@style/Theme.SaborDelHimalaya.Carta"
             android:exported="false" />

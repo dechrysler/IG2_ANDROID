@@ -114,7 +114,8 @@
     <string name="detail_cancel">Cancelar pedido</string>
     <string name="detail_cancel_confirm_title">Cancelar pedido</string>
     <string name="detail_cancel_confirm">¿Seguro que quieres cancelar este pedido?</string>
-    <string name="detail_cancel_charge_warning">Han pasado más de 10 minutos desde la confirmación. La cancelación podría tener un cargo del 100 %.</string>
+    <string name="detail_cancel_charge_warning">Esta cancelación tendrá cargo por el importe total del pedido.</string>
+    <string name="detail_cancel_no_charge">Esta cancelación no tendrá cargo.</string>
     <string name="detail_cancel_ok">Sí, cancelar</string>
     <string name="detail_cancel_observations">Observaciones (opcional)</string>
     <string name="detail_cancelling">Cancelando…</string>
@@ -130,17 +131,8 @@
     <string name="detail_step_ready">Listo</string>
     <string name="detail_step_delivered">Enviado</string>
 
-    <string name="menus_title">Menús</string>
-    <string name="menus_subtitle">Elige el menú que más te apetezca</string>
-    <string name="menus_loading">Cargando menús…</string>
-    <string name="menus_error">No se han podido cargar los menús.</string>
-    <string name="menus_empty">No hay menús disponibles ahora mismo.</string>
-    <string name="menus_empty_action">Volver a la carta</string>
-    <string name="menus_view">Ver menú</string>
     <string name="menus_add">Elegir opciones</string>
     <string name="menus_daily_badge">Menú del día</string>
-    <string name="menus_all">Ver todos los menús</string>
-    <string name="menus_products_count">%1$d productos</string>
     <string name="menu_sections_summary">%1$d entrantes · %2$d principales · %3$d postres · %4$d bebida</string>
     <string name="menu_detail_title">Detalle del menú</string>
     <string name="menu_detail_loading">Cargando menú…</string>

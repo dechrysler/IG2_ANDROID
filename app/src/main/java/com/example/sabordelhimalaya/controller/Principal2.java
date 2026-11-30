@@ -44,8 +44,7 @@ public class Principal2 extends BaseActivity implements Principal2View.Listener 
         view.initialize(
                 () -> abrirConSesion(Cesta.class),
                 () -> abrirConSesion(Pedidos.class),
-                () -> abrirConSesion(Perfil.class),
-                () -> startActivity(new Intent(this, Menus.class)));
+                () -> abrirConSesion(Perfil.class));
         view.setFiltroListeners(this::mostrarFiltroAlergenos, this::quitarFiltroAlergenos);
         view.aplicarFiltro(resumenFiltro());
     }

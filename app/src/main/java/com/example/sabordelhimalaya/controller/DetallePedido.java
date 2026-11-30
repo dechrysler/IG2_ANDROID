@@ -16,8 +16,6 @@ import com.example.sabordelhimalaya.model.dto.OrderResponse;
 import com.example.sabordelhimalaya.util.ApiErrors;
 import com.example.sabordelhimalaya.view.DetallePedidoView;
 
-import java.time.LocalDateTime;
-
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -147,12 +145,11 @@ public class DetallePedido extends BaseActivity {
             showMessage(getString(R.string.detail_error));
             return;
         }
-        boolean pasadoPlazo = actual.getFechaHora() != null
-                && actual.getFechaHora().plusMinutes(10).isBefore(LocalDateTime.now());
+        boolean conCargo = !("RECIBIDO".equals(actual.getEstado()) && actual.isModificable());
         String mensaje = getString(R.string.detail_cancel_confirm);
-        if (pasadoPlazo) {
-            mensaje += "\n\n" + getString(R.string.detail_cancel_charge_warning);
-        }
+        mensaje += "\n\n" + getString(conCargo
+                ? R.string.detail_cancel_charge_warning
+                : R.string.detail_cancel_no_charge);
         new AlertDialog.Builder(this)
                 .setTitle(R.string.detail_cancel_confirm_title)
                 .setMessage(mensaje)

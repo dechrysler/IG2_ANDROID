@@ -58,8 +58,9 @@ emulador. MainActivity lo solicita al arrancar.
 
 ### Pantallas añadidas
 
-- **Menús**: lista de todos los menús públicos disponibles
-  (`GET /menu/available`), con acceso al detalle y añadido rápido a la cesta.
+- **Menú del día**: la pantalla principal muestra únicamente el menú de hoy
+  (`GET /menu/today`), con acceso al detalle y añadido a la cesta. No existe
+  listado de otros menús.
 - **Detalle de menú**: productos incluidos, precio, selector de cantidad y
   añadido de varias unidades (`GET /menu/{id}`).
 - **Perfil**: datos de la sesión, dirección y cierre de sesión.

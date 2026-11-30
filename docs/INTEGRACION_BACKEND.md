@@ -47,7 +47,7 @@ red añadida:
 app/src/main/java/com/example/sabordelhimalaya/
 ├── controller/   # MainActivity, InicioSesion, RegistroUsuario,
 │                 # ActivacionCuenta, Principal2, Cesta, Pedidos,
-│                 # DetallePedido, Perfil, Menus, PlatoDetalle, MenuDetalle
+│                 # DetallePedido, Perfil, PlatoDetalle, MenuDetalle
 ├── model/
 │   ├── dto/      # DTOs del backend
 │   ├── remote/   # ApiClient y ApiService (Retrofit + Gson)

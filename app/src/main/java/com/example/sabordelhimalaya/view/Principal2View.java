@@ -26,6 +26,7 @@ import com.example.sabordelhimalaya.util.ImageUrls;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -68,7 +69,7 @@ public final class Principal2View {
     }
 
     public void initialize(Runnable onCestaClick, Runnable onPedidosClick,
-                           Runnable onProfileClick, Runnable onAllMenusClick) {
+                           Runnable onProfileClick) {
         ViewCompat.setOnApplyWindowInsetsListener(content, (view, windowInsets) -> {
             Insets safe = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout());
@@ -95,7 +96,6 @@ public final class Principal2View {
             }
         });
         content.findViewById(R.id.button_profile).setOnClickListener(view -> onProfileClick.run());
-        content.findViewById(R.id.button_all_menus).setOnClickListener(view -> onAllMenusClick.run());
         filterButton = content.findViewById(R.id.button_allergen_filter);
         clearFilterButton = content.findViewById(R.id.button_allergen_clear);
 
@@ -268,12 +268,12 @@ public final class Principal2View {
     }
 
     public void showMenu(Menu menu) {
-        menuDelDia = menu;
         dailyContent.removeAllViews();
-        if (menu == null) {
+        if (menu == null || !esMenuDelDia(menu)) {
             showMenuMessage(content.getContext().getString(R.string.carta_no_menu));
             return;
         }
+        menuDelDia = menu;
         View item = inflater.inflate(R.layout.item_menu_hoy, dailyContent, false);
         ((TextView) item.findViewById(R.id.menu_name)).setText(menu.getNombre());
         TextView descripcion = item.findViewById(R.id.menu_description);
@@ -302,6 +302,12 @@ public final class Principal2View {
         cargarImagen(item.findViewById(R.id.menu_image), imagen);
         item.setOnClickListener(view -> listener.onMenuClick(menu));
         dailyContent.addView(item);
+    }
+
+    /** Solo se pinta el menú cuya fecha coincide con la fecha actual del dispositivo. */
+    private boolean esMenuDelDia(Menu menu) {
+        return menu.getFechaMenuDelDia() != null
+                && menu.getFechaMenuDelDia().equals(LocalDate.now());
     }
 
     public void showMenuMessage(String mensaje) {
